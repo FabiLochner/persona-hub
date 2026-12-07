@@ -230,3 +230,13 @@ Note:
 2. Your NPC description should be specific and consistent with the game.
 3. You also need to specify how the NPC interacts with players in the game.
 '''
+
+perspective_template = '''Generate descriptions of the (every-day) life and world experience from the perspective of the following persona:
+{persona}
+
+Note:
+
+1. The descriptions should be informative and specific. 
+2. The descriptions should be faithul to the {persona}'s features and character.
+
+'''
