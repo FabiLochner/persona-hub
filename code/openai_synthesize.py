@@ -57,7 +57,7 @@ def main(args):
     elif args.template == "perspective":
         template = perspective_template
     else:
-        raise ValueError("Invalid template type. Choose from 'instruction', 'knowledge', 'npc', or 'math'.")
+        raise ValueError("Invalid template type. Choose from 'instruction', 'knowledge', 'npc','math' or 'perspective'.")
 
     # Load the personas
     if args.template == "perspective":
@@ -65,23 +65,25 @@ def main(args):
         personas = load_own_personas()
         if args.sample_size > 0:
             personas = personas[:args.sample_size]
-        print(f"Total number of input personas: {len(personas)}")
 
     else:
         persona_dataset = load_dataset("proj-persona/PersonaHub", data_files="persona.jsonl")['train']
         if args.sample_size > 0:
             persona_dataset = persona_dataset[:args.sample_size]
-        print(f"Total number of input personas: {len(persona_dataset['persona'])}")
+        personas = persona_dataset["persona"]
+    
+    print(f"Total number of input personas: {len(personas)}")
 
-        with open(args.output_path, "w") as out:
-            for persona in tqdm(persona_dataset['persona']):
-                persona = persona.strip()
-                user_prompt = template.format(persona=persona)
-                gpt4o_out_text = get_response(user_prompt)
-                o = {"user_prompt": user_prompt, "input persona": persona, "synthesized text": gpt4o_out_text}
-                out.write(json.dumps(o, ensure_ascii=False) + '\n')
+    # Synthesize text (shared by all templates)
+    with open(args.output_path, "w", encoding = "utf-8") as out:
+        for persona in tqdm(personas):
+            persona = persona.strip()
+            user_prompt = template.format(persona=persona)
+            gpt4o_out_text = get_response(user_prompt)
+            o = {"user_prompt": user_prompt, "input persona": persona, "synthesized text": gpt4o_out_text}
+            out.write(json.dumps(o, ensure_ascii=False) + '\n')
 
-        print(f"Outputted the results to: {args.output_path}")
+    print(f"Outputted the results to: {args.output_path}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Synthesize text using a specified model and template.")
