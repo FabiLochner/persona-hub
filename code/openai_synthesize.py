@@ -80,7 +80,7 @@ def main(args):
             persona = persona.strip()
             user_prompt = template.format(persona=persona)
             gpt4o_out_text = get_response(user_prompt)
-            o = {"user_prompt": user_prompt, "input persona": persona, "synthesized text": gpt4o_out_text}
+            o = {"user_prompt": user_prompt, "input_persona": persona, "synthesized_text": gpt4o_out_text}
             out.write(json.dumps(o, ensure_ascii=False) + '\n')
 
     print(f"Outputted the results to: {args.output_path}")
