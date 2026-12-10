@@ -7,7 +7,7 @@
 2. [Project Structure](#project-structure)
 3. [Installation and Usage](#installation-and-usage)
 4. [Future Work](#future-work)
-5. [Disclaimer][#disclaimer]
+5. [Disclaimer](#disclaimer)
 
 ## Project Description
 
@@ -16,6 +16,7 @@ This is a fork of the [persona-hub](https://github.com/tencent-ailab/persona-hub
 
 ## Project Structure 
 
+```
 persona-hub/
 │
 ├── docs/                           # documentation like images etc.
@@ -47,8 +48,8 @@ persona-hub/
 │
 ├── README.md
 │ 
-├── requirements.txt                  
-
+└── requirements.txt                  
+```
 
 ## Installation and Usage 
 
