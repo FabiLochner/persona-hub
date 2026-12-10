@@ -1,44 +1,61 @@
 # [Scaling Synthetic Data Creation with 1,000,000,000 Personas](https://arxiv.org/pdf/2406.20094)
 
-<div align="center">
-  <a href="https://arxiv.org/pdf/2406.20094"><img src="https://img.shields.io/badge/Paper-arXiv-red";" alt="arXiv"></a>
-  <a href="https://huggingface.co/datasets/proj-persona/PersonaHub"><img src="https://img.shields.io/badge/Dataset-%F0%9F%A4%97%20Hugging_Face-yellow" alt="Hugging Face"></a>
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/Data%20License-CC_BY_NC_SA_4.0-blue" alt="Data License"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/Code%20License-MIT-blue" alt="Code License"></a>
-</div>
 
-## News
-- \[02/18/2025\] 🚀🚀🚀 Released [370,000,000 elite personas](https://huggingface.co/datasets/proj-persona/PersonaHub/viewer/elite_persona), each possessing skills that rank in the top 1% or even the top 0.1% in certain areas.
-- \[07/08/2024\] 🚀🚀🚀 Added code to <a href="#run-demo">demo</a> persona-driven data synthesis using gpt-4o (openai) or open-sourced models (vllm)
-- \[06/30/2024\] 🚀🚀🚀 Initial announcement of the paper and initial release of PERSONA HUB and synthetic data samples
+## Table of Contents
 
+1. [Project Description](#project-description)
+2. [Project Structure](#project-structure)
+3. [Installation and Usage](#installation-and-usage)
+4. [Future Work](#future-work)
+5. [Disclaimer][#disclaimer]
 
-## Introduction
-We propose a novel persona-driven data synthesis methodology that leverages various perspectives within a large language model (LLM) to create diverse synthetic data. To fully exploit this methodology at scale, we introduce **PERSONA HUB** – a collection of **1 billion diverse personas** automatically curated from web data. These 1 billion personas (~13% of the world's total population), acting as distributed carriers of world knowledge, can tap into almost every perspective encapsulated within the LLM, thereby facilitating the creation of diverse synthetic data at scale for various scenarios. By showcasing PERSONA HUB’s use cases in synthesizing high-quality **mathematical and logical reasoning** problems, **instructions** (i.e., user prompts), **knowledge-rich texts**, **game NPCs** and **tools** (functions) at scale, we demonstrate persona-driven data synthesis is versatile, scalable, flexible, and easy to use, potentially driving a paradigm shift in synthetic data creation and applications in practice, which may have a profound impact on LLM research and development.
+## Project Description
 
-<div align="center">
-<img src="./assets/persona_overview.png" width="90%">
-</div>
+This is a fork of the [persona-hub](https://github.com/tencent-ailab/persona-hub) repository, a novel persona-driven data synthesis methodology that leverages various perspectives within a large language model (LLM) to create diverse synthetic data. 
 
 
-## Data Release
-### Synthetic Data Samples
-To facilitate research in persona-driven data synthesis, we are initially releasing following synthetic data samples we created with various personas, including:
-* **50,000 math problems**
-* **50,000 logical reasoning problems**
-* **50,000 instructions**
-* **10,000 knowledge-rich texts**
-* **10,000 game NPCs**
-* **5,000 tools (functions)**
+## Project Structure 
 
-### Persona Hub
-We also release a subset of our PERSONA HUB, including:
-* **200,000 personas** (preview)
-* **370,000,000 elite personas** (released on Feb 18, 2025)
+persona-hub/
+│
+├── docs/                           # documentation like images etc.
+│
+├── code/           
+│   └── jsonl_to_markdown.py          # converting LLM jsonl output to readable markdown 
+│   └── openai_synthesize.py          # persona-based data synthesis with OpenAI API
+│   └── prompt_templates.py           # the 4 original and 1 added (perspective_template) prompt templates
+│   └── vllm_synthesize.py            # persona-based data synthesis with vllm 
+│
+├── data/                             # synthesized data from original repo and added own-persona data
+│   └── instruction.jsonl             # synthesized user instructions for LLMs (n = 50,000)
+│   └── knowledge.jsonl               # synthesized knowledge-rich texts (n = 10,000)
+│   └── math.jsonl                    # synthesized math problems (n = 50,000)
+│   └── npc.jsonl                     # synthesized npcs for games (n = 10,000)
+│   └── own-persona.jsonl             # manually created own personas for our use case (elderly care home) (n = 6)
+│   └── persona.jsonl                 # originally synthesized personas by persona-hub (n = 200,000)
+│   └── reasoning.jsonl               # synthesized reasoning/logical problems (n = 50,000)
+│   └── tool.jsonl                    # synthesized tool/function development (n = 5,000)
+│
+├── results/                          # new folder with own LLM synthesis results for our use case 
+│   └── gpt4o_perspective_synthesis_output.jsonl  # synthesized text (.jsonl) with first version of perspective_template and own-persona.jsonl
+│   └── gpt4o_perspective_synthesis_output.md  # synthesized text (.md) with first version of perspective_template and own-persona.jsonl
+│
+├── .gitignore
+│
+├── demo_openai_synthesize.sh         #  try the openAI demo to synthesize data with PERSONA HUB
+├── demo_vllm_synthesize.sh           #  try the vllm demo to synthesize data with PERSONA HUB
+│
+├── README.md
+│ 
+├── requirements.txt                  
 
-One can also quickly preview these data at [huggingface](https://huggingface.co/datasets/proj-persona/PersonaHub).
 
-## Run Demo
+## Installation and Usage 
+
+For installation, pip install the listed dependencies in the requirements.txt file, preferably in a virtual environment.
+
+For usage, make sure you have configured an openai_api_key for the API-based data synthesis or installed the vllm for the vllm-based data synthesis.
+
 One can try the demo to synthesize data with PERSONA HUB by simply running:
 
 ```bash
@@ -55,13 +72,31 @@ bash demo_vllm_synthesize.sh # using open-sourced models to synthesize data with
 
 Note that the data synthesis prompt templates we provide are for reference only. You can customize your desired prompts in `code/prompt_templates.py`.
 
-## Contact
-Please email `getao@global.tencent.com` or `dyu@global.tencent.com`
+
+## Future Work 
+
+So far, the initial/preliminary personas (data/own-persona.jsonl) for our use case (elderly care home) have been created manually and only a preliminary version of the perspective-based prompt template (code/prompt_templates.py) was used to synthesize LLM texts (results/gpt4o_perspective_synthesis_output.jsonl). 
+
+Future work: 
+
+- Synthesize LLM text based on ontology 
+- Synthesize LLM text with personas derived from ontology
+- Try different perspective-based prompt templates 
+- Use other existing persona generation approaches with varying LLM involvement:
+
+<div align="center">
+<img src="./docs/persona-generation-approaches.png" width="90%">
+</div>
+
+Source: [Li et al (2026): LLM Generated Persona is a Promise with a Catch, Figure 3](https://proceedings.neurips.cc/paper_files/paper/2025/file/5fc150b75e8b509735564de16bc3527b-Paper-Position_Paper_Track.pdf)
+
 
 ## Disclaimer
-PERSONA HUB can facilitate synthetic data creation at a billion-scale to simulate diverse inputs (i.e., use cases) from a wide variety of real-world users. If this data is used as input to query a target LLM to obtain its outputs at scale, there is a high risk that the LLM's knowledge, intelligence and capabilities will be dumped and easily replicated, thereby challenging the leading position of the most powerful LLMs. It is crucial to avoid misuse and ensure ethical and responsible application to prevent privacy violations and other ethical concerns.
 
-The released data is all generated by public available models (GPT-4, Llama-3 and Qwen), and is intended for research purposes only. Users also must comply with the respective license agreements and usage policies of these models when using the synthesized data. The data may contain inaccuracies, unsafe content, or biases, for which we cannot be held responsible. Please evaluate its accuracy and suitability before use. Tencent and its licensors provide the data AS-IS, without warranty of any kind, express or implied. The views and opinions expressed in the data do not necessarily reflect those of Tencent.
+From the original [persona-hub](https://github.com/tencent-ailab/persona-hub) repository:
 
-## Star History
-[![Star History Chart](https://api.star-history.com/svg?repos=tencent-ailab/persona-hub&type=Date)](https://star-history.com/#tencent-ailab/persona-hub&Date)
+> PERSONA HUB can facilitate synthetic data creation at a billion-scale to simulate diverse inputs (i.e., use cases) from a wide variety of real-world users. If this data is used as input to query a target LLM to obtain its outputs at scale, there is a high risk that the LLM's knowledge, intelligence and capabilities will be dumped and easily replicated, thereby challenging the leading position of the most powerful LLMs. It is crucial to avoid misuse and ensure ethical and responsible application to prevent privacy violations and other ethical concerns.
+
+> The released data is all generated by public available models (GPT-4, Llama-3 and Qwen), and is intended for research purposes only. Users also must comply with the respective license agreements and usage policies of these models when using the synthesized data. The data may contain inaccuracies, unsafe content, or biases, for which we cannot be held responsible. Please evaluate its accuracy and suitability before use. Tencent and its licensors provide the data AS-IS, without warranty of any kind, express or implied. The views and opinions expressed in the data do not necessarily reflect those of Tencent.
+
+
